@@ -37,6 +37,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.8px;margin:0 0 4px;color:#4b2
 h2{font-size:16px;line-height:1.3;letter-spacing:-.35px;margin:0 0 5px}
 .sub{color:var(--mut);margin:0 0 20px;font-size:12px}
 .note{font-size:11px;color:var(--mut)}
+.note a{color:var(--ac);font-weight:600}
 .card{background:var(--card);border:1px solid #ecdfcd;border-radius:15px;padding:19px;margin-bottom:17px;box-shadow:0 2px 8px #68482b08}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button,select{font:inherit;border-radius:9px;border:1px solid var(--edge);background:var(--card);color:#4b2919;padding:8px 12px;cursor:pointer}
@@ -65,21 +66,17 @@ label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
   .card{padding:15px}
 }
 .booking-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch;margin:18px 0}
-.booking-intro{background:linear-gradient(135deg,#073c3a,#0c6259);color:#f4fffd;border-radius:18px;padding:clamp(22px,4vw,34px);position:relative;overflow:hidden}
+.booking-intro{background:linear-gradient(135deg,#492716,#60371f 58%,#4b2919);color:#fff8eb;border-radius:18px;padding:clamp(22px,4vw,34px);position:relative;overflow:hidden}
 .booking-intro:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;right:-65px;bottom:-120px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
-.booking-eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9be4d9;font-weight:800}
+.booking-eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#e6c9a3;font-weight:800}
 .booking-intro h1{color:#fff;font-size:clamp(27px,4vw,38px);margin:10px 0}
-.booking-intro p{color:#d2e9e5;max-width:560px;font-size:13px;line-height:1.8}
+.booking-intro p{color:#ead9c3;max-width:560px;font-size:13px;line-height:1.8}
 .booking-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
-.booking-meta span{border:1px solid #ffffff38;background:#ffffff10;border-radius:99px;padding:7px 11px;font-size:11px;color:#f0fffc}
+.booking-meta span{border:1px solid #ffffff38;background:#ffffff10;border-radius:99px;padding:7px 11px;font-size:11px;color:#fff8eb}
 .booking-side{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center}
 .booking-side .big-icon{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:13px}
 .booking-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
 .booking-panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;min-width:0}
-.booking-lock{border:1px dashed #b8d5d0;background:var(--soft);border-radius:13px;padding:20px;text-align:center;margin-top:15px}
-.booking-lock .lock-icon{font-size:27px;margin-bottom:7px}
-.booking-lock h3{font-size:15px;margin:0 0 6px;color:var(--tx)}
-.booking-lock p{font-size:12px;color:var(--mut);max-width:430px;margin:0 auto 12px;line-height:1.7}
 .booking-step{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--bd)}
 .booking-step:last-child{border-bottom:0}
 .booking-step .num{flex:0 0 27px;height:27px;border-radius:50%;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-size:11px;font-weight:800}
@@ -87,6 +84,7 @@ label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
 .booking-step small{font-size:11px;color:var(--mut);line-height:1.5}
 .booking-faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
 .booking-faq .card{margin:0}
+.booking-embed{width:100%;height:720px;border:0;border-radius:12px;margin-top:15px;background:#fff}
 @media(max-width:760px){.booking-hero,.booking-layout{grid-template-columns:1fr}.booking-faq{grid-template-columns:1fr}.booking-side{min-height:150px}}
 </style>
 </head>
@@ -117,7 +115,7 @@ label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
     <div class="booking-side">
       <div class="big-icon">🎓</div>
       <h2>Book your tutoring session</h2>
-      <p class="sub" style="margin:5px 0 12px">Select an available appointment from the live calendar once the calendar connection is activated.</p>
+      <p class="sub" style="margin:5px 0 12px">Select an available time from the live calendar below.</p>
       <div class="row"><span class="tag">60 minutes</span><span class="tag">Europe/London</span></div>
     </div>
   </div>
@@ -125,30 +123,32 @@ label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
   <div class="booking-layout">
     <div class="booking-panel">
       <div class="row" style="justify-content:space-between;align-items:flex-start">
-        <div><h2>Choose a date and time</h2><p class="sub" style="margin:4px 0 0">Your available appointments will appear here.</p></div>
+        <div><h2>Choose a date and time</h2><p class="sub" style="margin:4px 0 0">Your available appointments appear below.</p></div>
         <span class="tag">Live availability</span>
       </div>
-      <div class="booking-lock">
-        <div class="lock-icon">🔒</div>
-        <h3>Calendar connection required</h3>
-        <p>The booking calendar is designed to show only genuinely free times from your Apple Calendar. Live dates and time slots will appear here once the secure calendar synchronisation and booking provider are connected.</p>
-        <span class="tag">Booking is not yet open</span>
-      </div>
-      <p class="note" style="margin:13px 0 0">No appointments can be booked from this page until live availability is connected. This prevents students from selecting times that may already be busy.</p>
+
+      <iframe class="booking-embed"
+        src="https://cal.com/med-saku7c/1-hour-tutoring-session?embed=true"
+        loading="lazy" title="Book a 1-hour tutoring session"></iframe>
+
+      <p class="note" style="margin:13px 0 0">
+        Calendar not loading?
+        <a href="https://cal.com/med-saku7c/1-hour-tutoring-session" target="_blank" rel="noopener">Open the booking page directly</a>.
+      </p>
     </div>
     <div class="booking-panel">
       <h2>How booking works</h2>
-      <div class="booking-step"><span class="num">1</span><div><b>Choose an available slot</b><small>Students will see dates and times that are free in your connected calendar.</small></div></div>
-      <div class="booking-step"><span class="num">2</span><div><b>Enter your details</b><small>Students provide their name and email address so the session can be confirmed.</small></div></div>
-      <div class="booking-step"><span class="num">3</span><div><b>Receive confirmation</b><small>The appointment is added to the booking calendar and synchronised with your calendar.</small></div></div>
-      <div class="booking-step"><span class="num">4</span><div><b>Attend your session</b><small>Join your one-to-one session at the confirmed time.</small></div></div>
+      <div class="booking-step"><span class="num">1</span><div><b>Choose an available slot</b><small>You will see dates and times that are free.</small></div></div>
+      <div class="booking-step"><span class="num">2</span><div><b>Enter your details</b><small>Provide your name and email address so the session can be confirmed.</small></div></div>
+      <div class="booking-step"><span class="num">3</span><div><b>Receive confirmation</b><small>You will get a confirmation email and a calendar invitation.</small></div></div>
+      <div class="booking-step"><span class="num">4</span><div><b>Attend your session</b><small>Join your one-to-one session online at the confirmed time.</small></div></div>
     </div>
   </div>
 
   <div class="booking-faq">
     <div class="card"><h2>Personalised support</h2><p class="note">Sessions are tailored to your goals, application stage and areas for improvement.</p></div>
     <div class="card"><h2>60 minutes focused</h2><p class="note">Each booking reserves a full hour for dedicated one-to-one tutoring.</p></div>
-    <div class="card"><h2>Calendar privacy</h2><p class="note">Students will see available appointment slots, not the details of your private calendar events.</p></div>
+    <div class="card"><h2>Calendar privacy</h2><p class="note">You will only see available appointment slots, not the details of any private calendar events.</p></div>
   </div>
 </section>
 </main>
