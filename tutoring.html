@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="One-to-one, 60-minute online tutoring sessions for your medical school application and interview preparation.">
+<meta name="theme-color" content="#4b2919">
+<title>1-1 Tutoring – MedAceUK</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWijXvSxbRnSTaLc2Cwnox+ZFH07Ns8FwPAsJ9WNCH8+OhKJhJUMh707NuqloTTxrVQLRp0WEaEali5qJfHuaichnTj2smyoI7///NGIQ5lRjPd0sHr5NOTfGpCHQl8YU6KNwVLAAABwklEQVR42nWTh3bqMAyGnQHUkh1vN5v3f8tKSugFyvXhkKFPv2aU4aPpIM5lgauFpsyI9IrfG6PEbjzqmFaAK/BZv6I+GK3VQQa1kMFaePzX/qJFWPHFxzqO9jCfyDjWi2dfxRRBXSbzlRnh1r4EFIsocA6UYoZRnG3u5tu2CcAhOEkqIuQuDpSJK5fNhf3re3ooGE3BNN5HqMOli1JN2F1G4wXQOJSJFSS/xsklYK3THJEA8h1GimdMRzYrPxe1H4pf0nQCAIUyQh8ze+c7N2nSbhweCuSlULodUgoot3MFeAIsP9CZWnLllMluX4BDAyPYC1/b9XT6DUFTpDwwwdhPVJEF+6ogHd7QBLu2Bu+WH4+wvznwCCJik25ThNPjCTgbcN9dClughtv6qgDNJkTbNwuoMkIc3nJwOwlDaqmby+ygu6V3wNAw8rxCCrrnZL7fQjiqMYSm5uGmFxrSAzBPgEYDJdGAZr7/A3geQF4SrQHv2GfAt85Clk37GIJWjxplZRk/A0bvqto7/ieE4cWs67HNf8v08nnUtezyxQmg3gE/L5llWesEzqU9AY1qLfivigegaF3yEWJPajoU+hP4ATi/MpV15yKEAAAAAElFTkSuQmCC">
+<style>
+:root{
+  --bg:#f7f0e3;--card:#fffaf2;--tx:#432817;--mut:#806d5d;--bd:#eadcc7;--edge:#e5d4be;
+  --ac:#65391f;--acx:#fff8eb;--soft:#f2e5d1;--ok:#704126;--warn:#b97832;--bad:#a94d3d;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{background:linear-gradient(105deg,#492716,#60371f 58%,#4b2919);color:#fff8eb;padding:13px clamp(18px,4vw,54px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;position:sticky;top:0;z-index:20;box-shadow:0 3px 14px #3c21151c;border-bottom:1px solid #754b31}
+.brand{display:flex;gap:10px;align-items:center;margin:0;padding:0 1px;flex:0 0 auto;color:inherit;text-decoration:none;border-radius:10px}
+.brand:focus-visible{outline:2px solid #f0d7b3;outline-offset:5px}
+.logo{width:40px;height:40px;border-radius:50%;background:#fff8eb;border:1px solid #d9c4a8;overflow:hidden;box-shadow:0 1px 5px #1c100b55;display:grid;place-items:center}
+.logo img{width:100%;height:100%;display:block;object-fit:cover}
+.brand b{display:block;color:#fff8eb;font-size:13px;line-height:1.3;letter-spacing:-.2px}
+.brand small{color:#d8c1a7;font-size:10px;display:block}
+.topnav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;grid-column:2;grid-row:1}
+.topnav a,.login-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 15px;border-radius:9px;text-decoration:none;font-size:12px;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.topnav a{border:1px solid #a17a59;color:#fff4e3;font-weight:600}
+.topnav a:hover,.topnav a[aria-current],.login-link:hover,.login-link[aria-current]{box-shadow:0 0 0 2px #f5dfbf30}
+.topnav a:hover,.topnav a[aria-current]{background:#fff1d9;border-color:#fff1d9;color:#4b2919}
+.topnav a:hover,.login-link:hover{transform:translateY(-1px)}
+.login-link{justify-self:end;grid-column:3;grid-row:1;border:1px solid #fff1d9;background:#fff1d9;color:#4b2919;font-weight:650}
+.login-link:hover,.login-link[aria-current]{background:#e8d1b1;border-color:#f8e6cb;color:#3e2417}
+main{padding:27px clamp(20px,4vw,54px) 58px;max-width:1320px;width:100%;margin:0 auto}
+h1{font-size:25px;line-height:1.2;letter-spacing:-.8px;margin:0 0 4px;color:#4b2919}
+h2{font-size:16px;line-height:1.3;letter-spacing:-.35px;margin:0 0 5px}
+.sub{color:var(--mut);margin:0 0 20px;font-size:12px}
+.note{font-size:11px;color:var(--mut)}
+.card{background:var(--card);border:1px solid #ecdfcd;border-radius:15px;padding:19px;margin-bottom:17px;box-shadow:0 2px 8px #68482b08}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;border-radius:9px;border:1px solid var(--edge);background:var(--card);color:#4b2919;padding:8px 12px;cursor:pointer}
+button{transition:filter .15s,border-color .15s}
+button:hover{filter:brightness(.98);border-color:#b68a61}
+button.p,a.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:650;border-radius:99px;padding:8px 16px;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:not-allowed}
+textarea,input[type=text],input[type=email]{width:100%;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--edge);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+textarea{font-size:13px;min-height:150px;padding:12px;resize:vertical;margin-bottom:0}
+label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
+.tag{display:inline-block;font-size:10px;color:var(--mut);border:1px solid var(--edge);border-radius:99px;padding:2px 9px}
+.err{color:var(--bad)}
+.hide{display:none}
+@media(max-width:860px){
+  .topbar{position:static;grid-template-columns:1fr auto;gap:12px;padding:13px 18px}
+  .topnav{grid-column:1 / -1;grid-row:2;width:100%;gap:6px}
+  .login-link{grid-column:2;grid-row:1}
+  .topnav a,.login-link{padding:8px 11px;min-height:37px;font-size:11px}
+  main{padding:23px 18px 45px}
+}
+@media(max-width:520px){
+  .topnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topnav a{width:100%;padding:8px 7px}
+  main{padding:20px 13px 36px}
+  h1{font-size:23px}
+  .card{padding:15px}
+}
+.booking-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch;margin:18px 0}
+.booking-intro{background:linear-gradient(135deg,#073c3a,#0c6259);color:#f4fffd;border-radius:18px;padding:clamp(22px,4vw,34px);position:relative;overflow:hidden}
+.booking-intro:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;right:-65px;bottom:-120px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.booking-eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#9be4d9;font-weight:800}
+.booking-intro h1{color:#fff;font-size:clamp(27px,4vw,38px);margin:10px 0}
+.booking-intro p{color:#d2e9e5;max-width:560px;font-size:13px;line-height:1.8}
+.booking-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.booking-meta span{border:1px solid #ffffff38;background:#ffffff10;border-radius:99px;padding:7px 11px;font-size:11px;color:#f0fffc}
+.booking-side{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.booking-side .big-icon{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:13px}
+.booking-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.booking-panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;min-width:0}
+.booking-lock{border:1px dashed #b8d5d0;background:var(--soft);border-radius:13px;padding:20px;text-align:center;margin-top:15px}
+.booking-lock .lock-icon{font-size:27px;margin-bottom:7px}
+.booking-lock h3{font-size:15px;margin:0 0 6px;color:var(--tx)}
+.booking-lock p{font-size:12px;color:var(--mut);max-width:430px;margin:0 auto 12px;line-height:1.7}
+.booking-step{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--bd)}
+.booking-step:last-child{border-bottom:0}
+.booking-step .num{flex:0 0 27px;height:27px;border-radius:50%;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-size:11px;font-weight:800}
+.booking-step b{font-size:12px;display:block;margin-bottom:2px}
+.booking-step small{font-size:11px;color:var(--mut);line-height:1.5}
+.booking-faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.booking-faq .card{margin:0}
+@media(max-width:760px){.booking-hero,.booking-layout{grid-template-columns:1fr}.booking-faq{grid-template-columns:1fr}.booking-side{min-height:150px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="MedAceUK home"><div class="logo"><img src="data:image/png;base64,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" alt="" width="40" height="40"></div><div><b>MedAceUK</b><small>Interview preparation</small></div></a>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="application.html">Application</a>
+    <a href="interviews.html">Interviews</a>
+    <a href="lessons.html">Lessons</a>
+    <a href="tutoring.html" aria-current="page">1-1 Tutoring</a>
+  </nav>
+  <a href="admin.html" class="login-link">Login/Register</a>
+</header>
+<main>
+<section id="v-tutoring">
+  <div class="booking-hero">
+    <div class="booking-intro">
+      <div class="booking-eyebrow">MedAceUK · Personal tutoring</div>
+      <h1>One-to-one tutoring, built around you.</h1>
+      <p>Get focused, individual support for your medical school application and interview preparation. Choose a time that works for you and make every session count.</p>
+      <div class="booking-meta">
+        <span>◷ 60-minute sessions</span>
+        <span>◎ Online tutoring</span>
+        <span>✦ Personalised feedback</span>
+      </div>
+    </div>
+    <div class="booking-side">
+      <div class="big-icon">🎓</div>
+      <h2>Book your tutoring session</h2>
+      <p class="sub" style="margin:5px 0 12px">Select an available appointment from the live calendar once the calendar connection is activated.</p>
+      <div class="row"><span class="tag">60 minutes</span><span class="tag">Europe/London</span></div>
+    </div>
+  </div>
+
+  <div class="booking-layout">
+    <div class="booking-panel">
+      <div class="row" style="justify-content:space-between;align-items:flex-start">
+        <div><h2>Choose a date and time</h2><p class="sub" style="margin:4px 0 0">Your available appointments will appear here.</p></div>
+        <span class="tag">Live availability</span>
+      </div>
+      <div class="booking-lock">
+        <div class="lock-icon">🔒</div>
+        <h3>Calendar connection required</h3>
+        <p>The booking calendar is designed to show only genuinely free times from your Apple Calendar. Live dates and time slots will appear here once the secure calendar synchronisation and booking provider are connected.</p>
+        <span class="tag">Booking is not yet open</span>
+      </div>
+      <p class="note" style="margin:13px 0 0">No appointments can be booked from this page until live availability is connected. This prevents students from selecting times that may already be busy.</p>
+    </div>
+    <div class="booking-panel">
+      <h2>How booking works</h2>
+      <div class="booking-step"><span class="num">1</span><div><b>Choose an available slot</b><small>Students will see dates and times that are free in your connected calendar.</small></div></div>
+      <div class="booking-step"><span class="num">2</span><div><b>Enter your details</b><small>Students provide their name and email address so the session can be confirmed.</small></div></div>
+      <div class="booking-step"><span class="num">3</span><div><b>Receive confirmation</b><small>The appointment is added to the booking calendar and synchronised with your calendar.</small></div></div>
+      <div class="booking-step"><span class="num">4</span><div><b>Attend your session</b><small>Join your one-to-one session at the confirmed time.</small></div></div>
+    </div>
+  </div>
+
+  <div class="booking-faq">
+    <div class="card"><h2>Personalised support</h2><p class="note">Sessions are tailored to your goals, application stage and areas for improvement.</p></div>
+    <div class="card"><h2>60 minutes focused</h2><p class="note">Each booking reserves a full hour for dedicated one-to-one tutoring.</p></div>
+    <div class="card"><h2>Calendar privacy</h2><p class="note">Students will see available appointment slots, not the details of your private calendar events.</p></div>
+  </div>
+</section>
+</main>
+</body>
+</html>
