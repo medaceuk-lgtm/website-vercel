@@ -2,10 +2,16 @@
   "name": "medaceuk-functions",
   "private": true,
   "description": "Server-side email notifications for new MedAceUK UCAS submissions",
-  "engines": { "node": "24" },
+  "engines": {
+    "node": "24"
+  },
   "main": "index.js",
-  "scripts": { "serve": "firebase emulators:start --only functions", "deploy": "firebase deploy --only functions" },
+  "scripts": {
+    "serve": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions"
+  },
   "dependencies": {
+    "@vercel/speed-insights": "^2.1.1",
     "firebase-admin": "^13.0.2",
     "firebase-functions": "^6.3.2"
   }
