@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Log in or register for your MedAceUK account.">
+<meta name="theme-color" content="#4b2919">
+<title>My account – MedAceUK</title>
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAMAAABEpIrGAAAAYFBMVEWijXvSxbRnSTaLc2Cwnox+ZFH07Ns8FwPAsJ9WNCH8+OhKJhJUMh707NuqloTTxrVQLRp0WEaEali5qJfHuaichnTj2smyoI7///NGIQ5lRjPd0sHr5NOTfGpCHQl8YU6KNwVLAAABwklEQVR42nWTh3bqMAyGnQHUkh1vN5v3f8tKSugFyvXhkKFPv2aU4aPpIM5lgauFpsyI9IrfG6PEbjzqmFaAK/BZv6I+GK3VQQa1kMFaePzX/qJFWPHFxzqO9jCfyDjWi2dfxRRBXSbzlRnh1r4EFIsocA6UYoZRnG3u5tu2CcAhOEkqIuQuDpSJK5fNhf3re3ooGE3BNN5HqMOli1JN2F1G4wXQOJSJFSS/xsklYK3THJEA8h1GimdMRzYrPxe1H4pf0nQCAIUyQh8ze+c7N2nSbhweCuSlULodUgoot3MFeAIsP9CZWnLllMluX4BDAyPYC1/b9XT6DUFTpDwwwdhPVJEF+6ogHd7QBLu2Bu+WH4+wvznwCCJik25ThNPjCTgbcN9dClughtv6qgDNJkTbNwuoMkIc3nJwOwlDaqmby+ygu6V3wNAw8rxCCrrnZL7fQjiqMYSm5uGmFxrSAzBPgEYDJdGAZr7/A3geQF4SrQHv2GfAt85Clk37GIJWjxplZRk/A0bvqto7/ieE4cWs67HNf8v08nnUtezyxQmg3gE/L5llWesEzqU9AY1qLfivigegaF3yEWJPajoU+hP4ATi/MpV15yKEAAAAAElFTkSuQmCC">
+<style>
+:root{
+  --bg:#f7f0e3;--card:#fffaf2;--tx:#432817;--mut:#806d5d;--bd:#eadcc7;--edge:#e5d4be;
+  --ac:#65391f;--acx:#fff8eb;--soft:#f2e5d1;--ok:#704126;--warn:#b97832;--bad:#a94d3d;
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--tx);font:14px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif}
+.topbar{background:linear-gradient(105deg,#492716,#60371f 58%,#4b2919);color:#fff8eb;padding:13px clamp(18px,4vw,54px);display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:18px;position:sticky;top:0;z-index:20;box-shadow:0 3px 14px #3c21151c;border-bottom:1px solid #754b31}
+.brand{display:flex;gap:10px;align-items:center;margin:0;padding:0 1px;flex:0 0 auto;color:inherit;text-decoration:none;border-radius:10px}
+.brand:focus-visible{outline:2px solid #f0d7b3;outline-offset:5px}
+.logo{width:40px;height:40px;border-radius:50%;background:#fff8eb;border:1px solid #d9c4a8;overflow:hidden;box-shadow:0 1px 5px #1c100b55;display:grid;place-items:center}
+.logo img{width:100%;height:100%;display:block;object-fit:cover}
+.brand b{display:block;color:#fff8eb;font-size:13px;line-height:1.3;letter-spacing:-.2px}
+.brand small{color:#d8c1a7;font-size:10px;display:block}
+.topnav{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;grid-column:2;grid-row:1}
+.topnav a,.login-link{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 15px;border-radius:9px;text-decoration:none;font-size:12px;white-space:nowrap;transition:background .18s ease,border-color .18s ease,color .18s ease,transform .18s ease}
+.topnav a{border:1px solid #a17a59;color:#fff4e3;font-weight:600}
+.topnav a:hover,.topnav a[aria-current],.login-link:hover,.login-link[aria-current]{box-shadow:0 0 0 2px #f5dfbf30}
+.topnav a:hover,.topnav a[aria-current]{background:#fff1d9;border-color:#fff1d9;color:#4b2919}
+.topnav a:hover,.login-link:hover{transform:translateY(-1px)}
+.login-link{justify-self:end;grid-column:3;grid-row:1;border:1px solid #fff1d9;background:#fff1d9;color:#4b2919;font-weight:650}
+.login-link:hover,.login-link[aria-current]{background:#e8d1b1;border-color:#f8e6cb;color:#3e2417}
+main{padding:27px clamp(20px,4vw,54px) 58px;max-width:1320px;width:100%;margin:0 auto}
+h1{font-size:25px;line-height:1.2;letter-spacing:-.8px;margin:0 0 4px;color:#4b2919}
+h2{font-size:16px;line-height:1.3;letter-spacing:-.35px;margin:0 0 5px}
+.sub{color:var(--mut);margin:0 0 20px;font-size:12px}
+.note{font-size:11px;color:var(--mut)}
+.note a{color:var(--ac);font-weight:600}
+.card{background:var(--card);border:1px solid #ecdfcd;border-radius:15px;padding:19px;margin-bottom:17px;box-shadow:0 2px 8px #68482b08}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;border-radius:9px;border:1px solid var(--edge);background:var(--card);color:#4b2919;padding:8px 12px;cursor:pointer}
+button{transition:filter .15s,border-color .15s}
+button:hover{filter:brightness(.98);border-color:#b68a61}
+button.p,a.p{background:var(--ac);color:var(--acx);border-color:var(--ac);font-weight:650;border-radius:99px;padding:8px 16px;text-decoration:none;display:inline-block}
+button:disabled{opacity:.5;cursor:not-allowed}
+textarea,input[type=text],input[type=email]{width:100%;font:inherit;background:var(--card);color:var(--tx);border:1px solid var(--edge);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+textarea{font-size:13px;min-height:150px;padding:12px;resize:vertical;margin-bottom:0}
+label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
+.tag{display:inline-block;font-size:10px;color:var(--mut);border:1px solid var(--edge);border-radius:99px;padding:2px 9px}
+.err{color:var(--bad)}
+.hide{display:none}
+@media(max-width:860px){
+  .topbar{position:static;grid-template-columns:1fr auto;gap:12px;padding:13px 18px}
+  .topnav{grid-column:1 / -1;grid-row:2;width:100%;gap:6px}
+  .login-link{grid-column:2;grid-row:1}
+  .topnav a,.login-link{padding:8px 11px;min-height:37px;font-size:11px}
+  main{padding:23px 18px 45px}
+}
+@media(max-width:520px){
+  .topnav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  .topnav a{width:100%;padding:8px 7px}
+  main{padding:20px 13px 36px}
+  h1{font-size:23px}
+  .card{padding:15px}
+}
+.booking-hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;align-items:stretch;margin:18px 0}
+.booking-intro{background:linear-gradient(135deg,#492716,#60371f 58%,#4b2919);color:#fff8eb;border-radius:18px;padding:clamp(22px,4vw,34px);position:relative;overflow:hidden}
+.booking-intro:after{content:"";position:absolute;width:240px;height:240px;border:1px solid #ffffff20;border-radius:50%;right:-65px;bottom:-120px;box-shadow:0 0 0 28px #ffffff08,0 0 0 58px #ffffff05}
+.booking-eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:#e6c9a3;font-weight:800}
+.booking-intro h1{color:#fff;font-size:clamp(27px,4vw,38px);margin:10px 0}
+.booking-intro p{color:#ead9c3;max-width:560px;font-size:13px;line-height:1.8}
+.booking-meta{display:flex;gap:9px;flex-wrap:wrap;margin-top:20px}
+.booking-meta span{border:1px solid #ffffff38;background:#ffffff10;border-radius:99px;padding:7px 11px;font-size:11px;color:#fff8eb}
+.booking-side{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:22px;display:flex;flex-direction:column;justify-content:center}
+.booking-side .big-icon{width:46px;height:46px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:22px;margin-bottom:13px}
+.booking-layout{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.booking-panel{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:20px;min-width:0}
+.booking-step{display:flex;gap:11px;padding:13px 0;border-bottom:1px solid var(--bd)}
+.booking-step:last-child{border-bottom:0}
+.booking-step .num{flex:0 0 27px;height:27px;border-radius:50%;background:var(--soft);color:var(--ac);display:grid;place-items:center;font-size:11px;font-weight:800}
+.booking-step b{font-size:12px;display:block;margin-bottom:2px}
+.booking-step small{font-size:11px;color:var(--mut);line-height:1.5}
+.booking-faq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:16px}
+.booking-faq .card{margin:0}
+.booking-embed{width:100%;height:720px;border:0;border-radius:12px;margin-top:15px;background:#fff}
+@media(max-width:760px){.booking-hero,.booking-layout{grid-template-columns:1fr}.booking-faq{grid-template-columns:1fr}.booking-side{min-height:150px}}
+
+.auth-wrap{max-width:460px;margin:30px auto 0}
+.auth-card{background:var(--card);border:1px solid var(--bd);border-radius:18px;padding:26px;box-shadow:0 3px 14px #68482b08}
+.auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--soft);padding:5px;border-radius:12px;margin-bottom:18px}
+.auth-tabs button{border:0;background:transparent;font-weight:650;color:var(--mut);padding:10px;border-radius:9px}
+.auth-tabs button[aria-selected="true"]{background:var(--card);color:var(--tx);box-shadow:0 1px 4px #68482b18}
+.auth-card input{margin-bottom:6px}
+.auth-card .p{width:100%;margin-top:12px;padding:11px 16px;text-align:center;border-radius:11px}
+.auth-msg{min-height:18px;font-size:12px;margin:10px 0 0}
+.auth-msg.ok{color:var(--ok)}
+.auth-msg.bad{color:var(--bad)}
+.link-btn{background:none;border:0;padding:0;color:var(--ac);font-size:11px;text-decoration:underline;margin-top:10px}
+.acct-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap}
+.acct-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:16px}
+.acct-box{border:1px solid var(--bd);border-radius:13px;padding:15px;background:#fffdf9}
+.acct-box small{display:block;color:var(--mut);font-size:10px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:4px}
+.acct-box b{font-size:15px}
+.badge{display:inline-block;border-radius:99px;padding:3px 11px;font-size:11px;font-weight:700;background:var(--soft);color:var(--ok)}
+.badge.admin{background:#4b2919;color:#fff8eb}
+
+.divider{display:flex;align-items:center;gap:10px;margin:16px 0 14px;color:var(--mut);font-size:11px}
+.divider:before,.divider:after{content:"";flex:1;height:1px;background:var(--bd)}
+.g-btn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:11px 16px;border-radius:11px;font-weight:650;background:#fff;border:1px solid var(--edge);color:#3c2415}
+.g-btn b{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#f2e5d1;font-size:12px;color:#65391f}
+.hint{font-size:11px;color:var(--mut);margin:2px 0 0}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html" aria-label="MedAceUK home"><div class="logo"><img src="data:image/png;base64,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" alt="" width="40" height="40"></div><div><b>MedAceUK</b><small>Interview preparation</small></div></a>
+  <nav class="topnav" aria-label="Main navigation">
+    <a href="application.html">Application</a>
+    <a href="interviews.html">Interviews</a>
+    <a href="lessons.html">Lessons</a>
+    <a href="tutoring.html">1-1 Tutoring</a>
+  </nav>
+  <a href="account.html" class="login-link" aria-current="page">Login/Register</a>
+</header>
+<main>
+<section id="v-account">
+  <div class="auth-wrap">
+    <div id="cfg-warning" class="card hide err">The site isn't connected to Supabase yet. Add your keys to <b>supabase-config.js</b>.</div>
+
+    <div id="auth-view" class="auth-card hide">
+      <div class="auth-tabs" role="tablist">
+        <button id="tab-login" role="tab" aria-selected="true" type="button">Log in</button>
+        <button id="tab-register" role="tab" aria-selected="false" type="button">Register</button>
+      </div>
+
+      <form id="login-form">
+        <label for="login-id">Email or username</label>
+        <input id="login-id" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" required>
+        <label for="login-password">Password</label>
+        <input id="login-password" type="password" autocomplete="current-password" required>
+        <button class="p" type="submit">Log in</button>
+        <button id="forgot" class="link-btn" type="button">Forgot your password?</button>
+      </form>
+
+      <form id="register-form" class="hide">
+        <label for="reg-name">Your name</label>
+        <input id="reg-name" type="text" maxlength="60" autocomplete="name" required>
+        <label for="reg-email">Email</label>
+        <input id="reg-email" type="email" autocomplete="email" required>
+        <label for="reg-password">Password <span class="note">(at least 8 characters)</span></label>
+        <input id="reg-password" type="password" minlength="8" autocomplete="new-password" required>
+        <button class="p" type="submit">Create account</button>
+      </form>
+
+      <div class="divider">or</div>
+      <button id="google" class="g-btn" type="button"><b>G</b> Continue with Google</button>
+
+      <p id="auth-msg" class="auth-msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="recovery-view" class="auth-card hide">
+      <h2>Choose a new password</h2>
+      <p class="sub">Type a new password for your account.</p>
+      <form id="recovery-form">
+        <label for="new-password">New password <span class="note">(at least 8 characters)</span></label>
+        <input id="new-password" type="password" minlength="8" autocomplete="new-password" required>
+        <button class="p" type="submit">Save new password</button>
+      </form>
+      <p id="rec-msg" class="auth-msg" role="status" aria-live="polite"></p>
+    </div>
+
+    <div id="account-view" class="card hide">
+      <div class="acct-head">
+        <div>
+          <h1 id="acct-name">My account</h1>
+          <p class="sub" id="acct-email" style="margin:0"></p>
+        </div>
+        <span id="acct-role" class="badge hide">Admin</span>
+      </div>
+      <div class="acct-grid">
+        <div class="acct-box"><small>Subscription</small><b id="acct-tier">–</b></div>
+        <div class="acct-box"><small>Status</small><b id="acct-status">–</b></div>
+      </div>
+      <div class="row" style="margin-top:18px">
+        <a id="admin-link" class="p hide" href="admin.html">Open admin inbox</a>
+        <button id="logout" type="button">Log out</button>
+      </div>
+      <p id="acct-msg" class="auth-msg"></p>
+    </div>
+  </div>
+</section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.39.7/dist/umd/supabase.js"></script>
+<script src="supabase-config.js"></script>
+<script>
+(()=>{
+"use strict";
+const $=id=>document.getElementById(id);
+const cfg=window.MEDACE_CONFIG||{};
+const configured=cfg.url&&cfg.anonKey&&!/YOUR-|PASTE-/.test(cfg.url+cfg.anonKey);
+if(!configured||!window.supabase){$('cfg-warning').classList.remove('hide');return}
+const sb=window.supabase.createClient(cfg.url,cfg.anonKey);
+
+/* The admin signs in with a username. Behind the scenes it is turned into a private
+   technical address on a reserved domain (nobody can receive mail there). */
+const ADMIN_DOMAIN='admin.example.com';
+const toLoginEmail=v=>{
+  v=v.trim();
+  if(v.includes('@'))return {email:v};
+  if(!/^[a-zA-Z0-9._-]{3,40}$/.test(v))return {error:'Use your email address, or your admin username.'};
+  return {email:v.toLowerCase()+'@'+ADMIN_DOMAIN};
+};
+
+const TIERS={free:'No subscription',basic:'Basic',premium:'Premium'};
+const say=(el,text,kind)=>{el.textContent=text;el.className='auth-msg'+(kind?' '+kind:'')};
+let recovering=false;
+
+function showTab(which){
+  const login=which==='login';
+  $('login-form').classList.toggle('hide',!login);
+  $('register-form').classList.toggle('hide',login);
+  $('tab-login').setAttribute('aria-selected',login);
+  $('tab-register').setAttribute('aria-selected',!login);
+  say($('auth-msg'),'');
+}
+$('tab-login').onclick=()=>showTab('login');
+$('tab-register').onclick=()=>showTab('register');
+
+/* ---- Register ---- */
+$('register-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const email=$('reg-email').value.trim();
+  if(email.toLowerCase().endsWith('@'+ADMIN_DOMAIN)){say($('auth-msg'),'Please use your own email address.','bad');return}
+  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+  const {data,error}=await sb.auth.signUp({
+    email,password:$('reg-password').value,
+    options:{data:{full_name:$('reg-name').value.trim()},emailRedirectTo:location.origin+'/account.html'}
+  });
+  btn.disabled=false;
+  if(error){say($('auth-msg'),error.message,'bad');return}
+  if(data.session)return;
+  say($('auth-msg'),'Almost done – check your email and click the confirmation link, then log in.','ok');
+  e.target.reset();
+});
+
+/* ---- Log in (email or admin username) ---- */
+$('login-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const r=toLoginEmail($('login-id').value);
+  if(r.error){say($('auth-msg'),r.error,'bad');return}
+  const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
+  const {error}=await sb.auth.signInWithPassword({email:r.email,password:$('login-password').value});
+  btn.disabled=false;
+  if(error){
+    const m=/not confirmed/i.test(error.message)?'Please confirm your email first – check your inbox for the link.':'Incorrect email/username or password.';
+    say($('auth-msg'),m,'bad');
+  }
+});
+
+/* ---- Forgot password ---- */
+$('forgot').onclick=async()=>{
+  const v=$('login-id').value.trim();
+  if(!v.includes('@')){say($('auth-msg'),'Type your email address above first, then click "Forgot your password?".','bad');return}
+  const {error}=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+'/account.html'});
+  say($('auth-msg'),error?error.message:'If that email has an account, a reset link is on its way.',error?'bad':'ok');
+};
+
+/* ---- Set a new password (after clicking the email link) ---- */
+$('recovery-form').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const {error}=await sb.auth.updateUser({password:$('new-password').value});
+  if(error){say($('rec-msg'),error.message,'bad');return}
+  say($('rec-msg'),'Password updated.','ok');
+  recovering=false;
+  const {data}=await sb.auth.getSession();
+  setTimeout(()=>render(data.session),900);
+});
+
+/* ---- Google ---- */
+$('google').onclick=async()=>{
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/account.html'}});
+  if(error)say($('auth-msg'),error.message,'bad');
+};
+
+$('logout').onclick=()=>sb.auth.signOut();
+
+async function render(session){
+  if(recovering){
+    ['auth-view','account-view'].forEach(x=>$(x).classList.add('hide'));
+    $('recovery-view').classList.remove('hide');return;
+  }
+  const loggedIn=!!session;
+  $('recovery-view').classList.add('hide');
+  $('auth-view').classList.toggle('hide',loggedIn);
+  $('account-view').classList.toggle('hide',!loggedIn);
+  if(!loggedIn)return;
+  const user=session.user;
+  const email=user.email||'';
+  $('acct-email').textContent=email.toLowerCase().endsWith('@'+ADMIN_DOMAIN)
+    ?'Signed in as '+email.split('@')[0]:email;
+  const {data:p,error}=await sb.from('profiles').select('full_name,role,tier,subscription_status').eq('id',user.id).maybeSingle();
+  if(error||!p){say($('acct-msg'),'Could not load your profile. Please refresh.','bad');return}
+  $('acct-name').textContent=p.full_name||'My account';
+  $('acct-tier').textContent=TIERS[p.tier]||'No subscription';
+  $('acct-status').textContent=p.tier==='free'?'–':(p.subscription_status||'active');
+  const isAdmin=p.role==='admin';
+  $('acct-role').classList.toggle('hide',!isAdmin);
+  $('admin-link').classList.toggle('hide',!isAdmin);
+}
+
+sb.auth.onAuthStateChange((event,session)=>{
+  if(event==='PASSWORD_RECOVERY')recovering=true;
+  render(session);
+});
+sb.auth.getSession().then(({data})=>render(data.session));
+})();
+</script>
+</body>
+</html>
