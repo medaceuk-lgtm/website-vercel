@@ -1,9 +1,7 @@
 // ===== MedAceUK Supabase connection =====
-// 1) In Supabase open: Project Settings -> API
-// 2) Replace the TWO values below (keep the quote marks and the comma)
-// 3) Save, put this file in the same folder as admin.html, then redeploy
+// Publishable key: safe to be public. NEVER put an "sb_secret_" key in this file.
 
 window.MEDACE_CONFIG = {
-  url: "PASTE-YOUR-PROJECT-URL-HERE",        // looks like https://abcdefghijkl.supabase.co
-  anonKey: "PASTE-YOUR-ANON-PUBLIC-KEY-HERE" // long text starting eyJ... (NOT the secret key)
+  url: "https://wwezsyfjcvzoatxjlaah.supabase.co",
+  anonKey: "sb_publishable_z5PnQcnk4AhfFGcKTzFD3Q_jJeEr7eN"
 };
