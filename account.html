@@ -237,7 +237,7 @@ $('register-form').addEventListener('submit',async e=>{
   const btn=e.target.querySelector('button[type=submit]');btn.disabled=true;
   const {data,error}=await sb.auth.signUp({
     email,password:$('reg-password').value,
-    options:{data:{full_name:$('reg-name').value.trim()},emailRedirectTo:location.origin+'/account.html'}
+    options:{data:{full_name:$('reg-name').value.trim()},emailRedirectTo:location.origin+'/account'}
   });
   btn.disabled=false;
   if(error){say($('auth-msg'),error.message,'bad');return}
@@ -264,7 +264,7 @@ $('login-form').addEventListener('submit',async e=>{
 $('forgot').onclick=async()=>{
   const v=$('login-id').value.trim();
   if(!v.includes('@')){say($('auth-msg'),'Type your email address above first, then click "Forgot your password?".','bad');return}
-  const {error}=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+'/account.html'});
+  const {error}=await sb.auth.resetPasswordForEmail(v,{redirectTo:location.origin+'/account'});
   say($('auth-msg'),error?error.message:'If that email has an account, a reset link is on its way.',error?'bad':'ok');
 };
 
@@ -281,7 +281,7 @@ $('recovery-form').addEventListener('submit',async e=>{
 
 /* ---- Google ---- */
 $('google').onclick=async()=>{
-  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/account.html'}});
+  const {error}=await sb.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.origin+'/account'}});
   if(error)say($('auth-msg'),error.message,'bad');
 };
 
