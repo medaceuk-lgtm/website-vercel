@@ -37,6 +37,7 @@ h1{font-size:25px;line-height:1.2;letter-spacing:-.8px;margin:0 0 4px;color:#4b2
 h2{font-size:16px;line-height:1.3;letter-spacing:-.35px;margin:0 0 5px}
 .sub{color:var(--mut);margin:0 0 20px;font-size:12px}
 .note{font-size:11px;color:var(--mut)}
+.note a{color:var(--ac);font-weight:600}
 .card{background:var(--card);border:1px solid #ecdfcd;border-radius:15px;padding:19px;margin-bottom:17px;box-shadow:0 2px 8px #68482b08}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 button,select{font:inherit;border-radius:9px;border:1px solid var(--edge);background:var(--card);color:#4b2919;padding:8px 12px;cursor:pointer}
@@ -64,13 +65,15 @@ label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
   h1{font-size:23px}
   .card{padding:15px}
 }
-.welcome-page{display:block;min-height:calc(100vh - 90px);padding:54px 20px 0;text-align:center}
-.welcome-content{width:min(760px,100%);margin:0 auto}
-.welcome-content h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px;margin:0 0 22px}
-.welcome-copy{max-width:650px;margin:0 auto 10px;color:var(--mut);font-size:clamp(14px,1.5vw,16px);line-height:1.8}
-.welcome-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:58px;padding:17px 34px;border-radius:12px;background:#5a321d;border:1px solid #5a321d;color:#fff6e8;font-size:clamp(20px,3vw,28px);font-weight:800;letter-spacing:.06em;text-decoration:none;box-shadow:0 8px 22px #5a321d28;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.welcome-page{display:block;min-height:calc(100vh - 90px);padding:46px 20px 0;text-align:center}
+.hero{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(26px,5vw,68px);align-items:center;width:min(1080px,100%);margin:0 auto;text-align:left}
+.hero-text h1{font-size:clamp(32px,5vw,48px);letter-spacing:-1.5px;margin:0 0 20px}
+.welcome-copy{margin:0 0 10px;color:var(--mut);font-size:clamp(14px,1.5vw,16px);line-height:1.8}
+.welcome-cta{display:inline-flex;align-items:center;justify-content:center;margin-top:28px;padding:16px 30px;border-radius:12px;background:#5a321d;border:1px solid #5a321d;color:#fff6e8;font-size:clamp(18px,2.6vw,24px);font-weight:800;letter-spacing:.06em;text-decoration:none;box-shadow:0 8px 22px #5a321d28;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
 .welcome-cta:hover{transform:translateY(-3px);box-shadow:0 12px 28px #5a321d38;filter:brightness(.97)}
 .welcome-cta:focus-visible{outline:3px solid #b98a5e;outline-offset:4px}
+.hero-photo{position:relative;margin:0;border-radius:26px;overflow:hidden;background:#4b2919;border:1px solid var(--bd);box-shadow:0 18px 44px #4b291926;max-width:460px;justify-self:center;width:100%}
+.hero-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover}
 .reviews-section{width:min(1080px,100%);margin:105px auto 0;padding:0 0 58px;text-align:left}
 .reviews-heading{text-align:center;max-width:650px;margin:0 auto 28px}
 .reviews-heading .eyebrow{font-size:10px;letter-spacing:.17em;font-weight:800;color:#8a6242;margin:0 0 8px}
@@ -107,8 +110,10 @@ label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
 .site-footer p{font-size:11px;color:#d7c0a6;margin:5px 0 16px}
 .footer-rule{height:1px;width:min(800px,90%);margin:0 auto 14px;background:#805b41}
 .site-footer small{font-size:10px;color:#d7c0a6}
+.footer-link{color:#f8eddd;font-weight:700;text-decoration:underline}
+@media(max-width:860px){.hero{grid-template-columns:1fr;text-align:center}.hero-photo{max-width:380px}}
 @media(max-width:760px){.reviews-layout{grid-template-columns:1fr}.reviews-section{margin-top:78px}.review-form,.reviews-feed{padding:17px}}
-@media(max-width:520px){.welcome-page{min-height:calc(100vh - 150px);padding:42px 13px 0}.welcome-cta{margin-top:42px;padding:15px 22px}.reviews-section{margin-top:65px;padding-bottom:38px}.site-footer{margin-left:-13px;margin-right:-13px;padding:24px 14px}.review-form-bottom{align-items:flex-start;flex-direction:column}.review-submit{width:100%}}
+@media(max-width:520px){.welcome-page{min-height:0;padding:32px 13px 0}.reviews-section{margin-top:65px;padding-bottom:38px}.site-footer{margin-left:-13px;margin-right:-13px;padding:24px 14px}.review-form-bottom{align-items:flex-start;flex-direction:column}.review-submit{width:100%}}
 </style>
 </head>
 <body>
@@ -124,12 +129,17 @@ label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
 </header>
 <main>
 <section id="v-welcome" class="welcome-page">
-  <div class="welcome-content">
-    <h1>Welcome to MedAceUK</h1>
-    <p class="welcome-copy">Every great achievement starts with the decision to take the first step.</p>
-    <p class="welcome-copy">Build your confidence, strengthen your skills and prepare yourself for the opportunities ahead.</p>
-    <p class="welcome-copy">Believe in your potential — with the right preparation, you can make your ambitions a reality.</p>
-    <a class="welcome-cta" href="application.html">LETS GET STARTED!</a>
+  <div class="hero">
+    <div class="hero-text">
+      <h1>Welcome to MedAceUK</h1>
+      <p class="welcome-copy">Every great achievement starts with the decision to take the first step.</p>
+      <p class="welcome-copy">Build your confidence, strengthen your skills and prepare yourself for the opportunities ahead.</p>
+      <p class="welcome-copy">Believe in your potential — with the right preparation, you can make your ambitions a reality.</p>
+      <a class="welcome-cta" href="application.html">LETS GET STARTED!</a>
+    </div>
+    <figure class="hero-photo">
+      <img src="doctor-hero.jpg" width="880" height="1100" alt="Smiling doctor in a white coat with a stethoscope" fetchpriority="high">
+    </figure>
   </div>
 
   <section class="reviews-section" aria-labelledby="reviews-title">
@@ -174,6 +184,14 @@ label{display:block;font-size:11px;color:var(--mut);margin:7px 0 4px}
     </div>
     <p class="reviews-privacy">Please do not include personal, medical or other sensitive information in your review.</p>
   </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand">MedAceUK</div>
+    <p>Supporting your journey towards a confident future in healthcare.</p>
+    <p style="margin:0 0 14px"><a class="footer-link" href="contact.html">Contact us</a></p>
+    <div class="footer-rule"></div>
+    <small>© <span id="copyright-year">2026</span> MedAceUK. All rights reserved.</small>
+  </footer>
 </section>
 </main>
 <script>
@@ -237,11 +255,5 @@ dbReady.then(db=>{
 });
 })();
 </script>
-  <footer style="text-align:center;padding:26px 20px;background:#4b2919;color:#d7c0a6;font-size:11px">
-  <div class="footer-brand">MedAceUK</div>
-  <p>Supporting your journey towards a confident future in healthcare.</p>
-  <a href="contact.html" style="color:#f8eddd;font-weight:700;text-decoration:underline">Contact us</a>
-  <div style="margin-top:8px">© <span id="copyright-year">2026</span> MedAceUK. All rights reserved.</div>
-</footer>
 </body>
 </html>
